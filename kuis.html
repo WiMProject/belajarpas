@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Gaya Belajar — BelajarPas</title>
+  <meta name="description" content="Delapan pertanyaan singkat untuk menemukan gaya belajar dominanmu. Gratis, tanpa akun." />
+  <meta name="theme-color" content="#f6f1e7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f6f5c' stroke='%231e2a24' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fffdf8' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="quiz-body">
+  <a class="skip-link" href="#quizMain">Lewati ke kuis</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="BelajarPas, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BelajarPas<small>Kuis gaya belajar</small></span>
+      </a>
+      <nav class="head-actions" aria-label="Navigasi kuis">
+        <a class="head-link" href="index.html">Kembali ke beranda</a>
+        <a class="btn btn-sm" href="index.html">Keluar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="quiz-main" id="quizMain">
+    <div class="quiz-shell">
+      <div class="quiz-topline">
+        <span id="stepLabel">Kuis gaya belajar</span>
+        <span class="count" id="countLabel">8 pertanyaan</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <span id="progressFill"></span>
+      </div>
+
+      <section class="screen is-active" id="screenIntro" aria-labelledby="introTitle">
+        <div class="card" style="margin-top:22px">
+          <p class="intro-kicker">Sebelum mulai</p>
+          <h1 class="intro-title" id="introTitle">Cari cara belajar yang paling pas.</h1>
+          <p class="intro-copy">Delapan pertanyaan tentang kebiasaan belajarmu. Pilih jawaban yang paling sering kamu lakukan, bukan yang terdengar paling benar. Hasilnya gaya dominan, skor tiap gaya, dan tips yang bisa langsung dicoba.</p>
+          <div class="intro-meta">
+            <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sekitar 3 menit</span>
+            <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tanpa jawaban benar atau salah</span>
+            <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Nama dan email di akhir</span>
+          </div>
+          <div class="intro-actions">
+            <button class="btn btn-green" type="button" id="startBtn">Mulai pertanyaan pertama</button>
+            <a class="btn-ghost" href="index.html" style="display:inline-flex;align-items:center">Baca dulu halaman utamanya</a>
+          </div>
+          <p class="intro-fine">Kuis ini alat bantu refleksi, bukan diagnosis psikologi. Jawabanmu tidak dikirim ke server mana pun.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screenQuiz" aria-labelledby="questionTitle">
+        <div class="card" style="margin-top:22px">
+          <p class="q-kicker" id="questionKicker">Pertanyaan 1</p>
+          <h2 class="q-title" id="questionTitle">Memuat pertanyaan…</h2>
+          <div class="options" id="options" role="group" aria-labelledby="questionTitle"></div>
+          <div class="q-foot">
+            <button class="btn btn-ghost" type="button" id="backBtn">Kembali</button>
+            <span class="q-hint">Tekan 1, 2, atau 3 untuk memilih.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screenForm" aria-labelledby="formTitle">
+        <div class="card" style="margin-top:22px">
+          <div class="form-head">
+            <div>
+              <p class="q-kicker">Langkah terakhir</p>
+              <h2 class="form-title" id="formTitle">Isi nama dan email untuk melihat hasil.</h2>
+            </div>
+          </div>
+          <p class="form-copy">Kami pakai nama untuk menyapa kamu di halaman hasil. Email tidak dikirim ke mana pun pada versi demo ini.</p>
+          <form id="leadForm" novalidate>
+            <div class="field">
+              <label for="nameInput">Nama atau nama panggilan</label>
+              <input id="nameInput" name="name" type="text" autocomplete="given-name" placeholder="Contoh: Rani" maxlength="60" aria-describedby="nameError" />
+              <p class="field-error" id="nameError">Isi nama minimal dua huruf.</p>
+            </div>
+            <div class="field">
+              <label for="emailInput">Email</label>
+              <input id="emailInput" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" maxlength="120" aria-describedby="emailError" />
+              <p class="field-error" id="emailError">Masukkan alamat email yang valid, misalnya nama@email.com.</p>
+            </div>
+            <label class="checkline" for="consentInput">
+              <input type="checkbox" id="consentInput" name="consent" />
+              <span>Saya paham ini demo dan data yang saya isi tidak disimpan.</span>
+            </label>
+            <p class="form-note">Tidak ada server, tidak ada basis data, tidak ada email yang dikirim. Kalau ragu, pakai nama panggilan dan email contoh.</p>
+            <div class="form-actions">
+              <button class="btn btn-green" type="submit">Lihat hasilku</button>
+              <button class="btn btn-ghost" type="button" id="formBackBtn">Kembali ke pertanyaan</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen" id="screenResult" aria-labelledby="resultTitle">
+        <div class="card" style="margin-top:22px">
+          <div class="result-hero">
+            <p class="result-hello" id="resultHello">Halo!</p>
+            <h1 class="result-style" id="resultTitle">Visual</h1>
+            <p class="result-tag" id="resultTag">Gaya utamamu</p>
+            <p class="result-desc" id="resultDesc"></p>
+          </div>
+          <div class="result-bars" id="resultBars"></div>
+          <h2 class="result-section-title">Empat tips untuk dicoba</h2>
+          <ul class="tip-list" id="tipList"></ul>
+          <div id="secondaryBlock"></div>
+          <p class="result-note" id="resultNote">Gaya belajar bukan takdir. Coba tips ini selama seminggu, lalu simpan kebiasaan yang benar-benar membantu. Hasil ini tidak dikirim ke email mana pun.</p>
+          <div class="result-actions">
+            <button class="btn btn-green" type="button" id="restartBtn">Ulangi kuis</button>
+            <button class="btn btn-light" type="button" id="shareBtn">Salin hasil</button>
+          </div>
+          <p class="result-small"><a href="index.html">Kembali ke halaman utama</a></p>
+        </div>
+      </section>
+
+      <p class="sr-only" role="status" aria-live="polite" id="quizAnnounce"></p>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="noscript">Kuis ini membutuhkan JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</div>
+  </noscript>
+
+  <script src="assets/quiz.js"></script>
+</body>
+</html>
